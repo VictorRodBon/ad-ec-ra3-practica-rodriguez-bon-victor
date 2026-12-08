@@ -1,12 +1,14 @@
 package org.educa.service;
 
+import org.educa.dao.ClienteDAO;
+import org.educa.dao.ClienteDAOImpl;
 import org.educa.entity.ClienteEntity;
 
 public class ClienteService {
-
+    private ClienteDAO clienteDAO = new ClienteDAOImpl();
 
     public ClienteEntity findByDNI(String dni) {
-        return null;
+        return clienteDAO.findByDNI(dni);
     }
 
 

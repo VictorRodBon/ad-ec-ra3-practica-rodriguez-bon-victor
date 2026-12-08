@@ -23,3 +23,19 @@ mostrar datos asientos
 # APARTADO 4:
 
 === Crear reserva ===
+
+
+
+
+
+
+===== Relaciones Entidades =====
+- [x] Aeropuerto
+- [x] Asiento
+- [x] Avion
+- [x] Billete
+- [x] Cliente
+- [x] Pasajero
+- [x] Resrva
+- [x] Tripulacion
+- [x] Vuelo
