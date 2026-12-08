@@ -35,8 +35,14 @@ public class VueloEntity {
     private LocalDateTime fecSalida;
     @Column(name = "fec_llegada")
     private LocalDateTime fecLlegada;
+    @Enumerated(EnumType.STRING)
     @Column(name = "estado")
     private EstadoVuelo estado;
-    @OneToMany(fetch = FetchType.LAZY)
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "asignacion_tripulacion",
+            joinColumns = @JoinColumn(name = "id_vuelo"),          // FK hacia vuelos
+            inverseJoinColumns = @JoinColumn(name = "id_empleado") // FK hacia tripulacion
+    )
     private List<TripulanteEntity> tripulacion = new ArrayList<>();
 }

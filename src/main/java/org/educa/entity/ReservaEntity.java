@@ -26,6 +26,7 @@ public class ReservaEntity {
     private ClienteEntity cliente;
     @Column(name = "fec_reserva")
     private LocalDateTime fecReserva;
+    @Enumerated(EnumType.STRING)
     @Column(name = "estado")
     private EstadoReserva estado;
     @OneToMany(mappedBy = "reserva")

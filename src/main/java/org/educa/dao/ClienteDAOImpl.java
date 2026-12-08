@@ -3,14 +3,19 @@ package org.educa.dao;
 import org.educa.configuration.HibernateConfiguration;
 import org.educa.entity.ClienteEntity;
 import org.hibernate.Session;
-import org.hibernate.query.MutationQuery;
+import org.hibernate.query.Query;
 
 public class ClienteDAOImpl implements ClienteDAO {
+
     @Override
     public ClienteEntity findByDNI(String dni) {
-        try (Session s = HibernateConfiguration.getSessionFactory().openSession()){
-            MutationQuery q = s.createMutationQuery("FROM ClienteEntity c WHERE c.dni = :dni");
+        try (Session s = HibernateConfiguration.getSessionFactory().openSession()) {
+            Query<ClienteEntity> q = s.createQuery(
+                    "FROM ClienteEntity c WHERE c.dni = :dni",
+                    ClienteEntity.class
+            );
+            q.setParameter("dni", dni);
+            return q.getSingleResultOrNull();
         }
-        return null;
     }
 }

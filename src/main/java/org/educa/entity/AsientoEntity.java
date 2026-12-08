@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "asiento")
+@Table(name = "asientos")
 public class AsientoEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,9 +22,10 @@ public class AsientoEntity {
     private AvionEntity avion;
     @Column(name = "cod_asiento")
     private String codAsiento;
+    @Enumerated(EnumType.STRING)
     @Column(name = "clase")
     private ClaseAsiento clase;
-    @Column(name = "suplemento")
+    @Transient
     private BigDecimal suplemento;
 }
 

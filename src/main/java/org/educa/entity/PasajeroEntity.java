@@ -26,9 +26,9 @@ public class PasajeroEntity {
     private String dni;
     @Column(name = "nombre")
     private String nombre;
-    @Column(name = "primer_apellido")
+    @Column(name = "p_apellido")
     private String primerApellido;
-    @Column(name = "segundo_apellido")
+    @Column(name = "s_apellido")
     private String segundoApellido;
     @Column(name = "email")
     private String email;

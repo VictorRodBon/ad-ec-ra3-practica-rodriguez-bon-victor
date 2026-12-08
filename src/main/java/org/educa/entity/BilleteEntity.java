@@ -18,13 +18,13 @@ public class BilleteEntity {
     @Column(name = "id_billete")
     private Integer idBillete;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="id_billete")
+    @JoinColumn(name="id_pasajero")
     private PasajeroEntity pasajero;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="id_billete")
+    @JoinColumn(name="id_vuelo")
     private VueloEntity vuelo;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="id_billete")
+    @JoinColumn(name="id_asiento")
     private AsientoEntity asiento;
     @Column(name = "precio")
     private BigDecimal precio;

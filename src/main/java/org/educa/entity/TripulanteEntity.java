@@ -19,10 +19,11 @@ public class TripulanteEntity {
     private String licencia;
     @Column(name = "nombre")
     private String nombre;
-    @Column(name = "primer_apellido")
+    @Column(name = "p_apellido")
     private String primerApellido;
-    @Column(name = "segundo_apellido")
+    @Column(name = "s_apellido")
     private String segundoApellido;
+    @Enumerated(EnumType.STRING)
     @Column(name="rol")
     private RolTripulante rol;
 }
