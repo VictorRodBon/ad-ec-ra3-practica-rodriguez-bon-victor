@@ -13,5 +13,6 @@ public class ClienteService {
 
 
     public void saveCliente(ClienteEntity cliente) {
+        clienteDAO.saveCliente(cliente);
     }
 }

@@ -18,4 +18,11 @@ public class ClienteDAOImpl implements ClienteDAO {
             return q.getSingleResultOrNull();
         }
     }
+
+    @Override
+    public void saveCliente(ClienteEntity cliente) {
+        try (Session s = HibernateConfiguration.getSessionFactory().openSession()){
+            s.persist(cliente);
+        }
+    }
 }

@@ -4,4 +4,6 @@ import org.educa.entity.ClienteEntity;
 
 public interface ClienteDAO {
     ClienteEntity findByDNI(String dni);
+
+    void saveCliente(ClienteEntity cliente);
 }
