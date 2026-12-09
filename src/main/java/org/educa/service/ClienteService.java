@@ -5,7 +5,7 @@ import org.educa.dao.ClienteDAOImpl;
 import org.educa.entity.ClienteEntity;
 
 public class ClienteService {
-    private ClienteDAO clienteDAO = new ClienteDAOImpl();
+    private final ClienteDAO clienteDAO = new ClienteDAOImpl();
 
     public ClienteEntity findByDNI(String dni) {
         return clienteDAO.findByDNI(dni);

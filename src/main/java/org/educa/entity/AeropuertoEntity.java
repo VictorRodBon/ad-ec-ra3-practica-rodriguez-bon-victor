@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name="aeropuertos")
+@Table(name = "aeropuertos")
 public class AeropuertoEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

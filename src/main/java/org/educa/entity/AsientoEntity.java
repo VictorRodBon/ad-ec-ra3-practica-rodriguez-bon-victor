@@ -18,7 +18,7 @@ public class AsientoEntity {
     @Column(name = "id_asiento")
     private Integer idAsiento;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name="id_avion")
+    @JoinColumn(name = "id_avion")
     private AvionEntity avion;
     @Column(name = "cod_asiento")
     private String codAsiento;

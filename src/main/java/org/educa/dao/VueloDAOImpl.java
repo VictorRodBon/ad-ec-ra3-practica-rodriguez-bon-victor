@@ -23,6 +23,7 @@ public class VueloDAOImpl implements VueloDAO {
                     LEFT JOIN FETCH v.tripulacion
                     WHERE v.origen.idAeropuerto = :idOrigen
                       AND v.estado <> :estado
+                    ORDER BY v.fecSalida
                     """;
 
             return s.createQuery(hql, VueloEntity.class)

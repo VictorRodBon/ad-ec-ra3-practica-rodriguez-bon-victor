@@ -11,10 +11,10 @@ public class AeropuertoDAOImpl implements AeropuertoDAO {
     public List<AeropuertoEntity> findAll() {
         try (Session session = HibernateConfiguration.getSessionFactory().openSession()) {
             List<AeropuertoEntity> aeropuertos = session.createQuery(
-                    "FROM AeropuertoEntity",
-                    AeropuertoEntity.class
-            )
-            .getResultList();
+                            "FROM AeropuertoEntity",
+                            AeropuertoEntity.class
+                    )
+                    .getResultList();
 
             return aeropuertos;
         }

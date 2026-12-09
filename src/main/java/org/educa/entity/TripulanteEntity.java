@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 public class TripulanteEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name="id_empleado")
+    @Column(name = "id_empleado")
     private Integer idEmpleado;
     @Column(name = "licencia")
     private String licencia;
@@ -24,6 +24,6 @@ public class TripulanteEntity {
     @Column(name = "s_apellido")
     private String segundoApellido;
     @Enumerated(EnumType.STRING)
-    @Column(name="rol")
+    @Column(name = "rol")
     private RolTripulante rol;
 }

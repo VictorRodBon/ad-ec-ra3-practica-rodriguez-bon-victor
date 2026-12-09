@@ -13,7 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name="vuelos")
+@Table(name = "vuelos")
 public class VueloEntity {
     // TODO: relaciones
     @Id

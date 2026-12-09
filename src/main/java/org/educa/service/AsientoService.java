@@ -10,8 +10,9 @@ import java.util.List;
 
 public class AsientoService {
     private final AsientoDAO asientoDAO = new AsientoDAOImpl();
+
     public List<AsientoEntity> findDisponibles(VueloEntity vuelo) {
-        List<AsientoEntity>asientos = asientoDAO.findDisponibles(vuelo);
+        List<AsientoEntity> asientos = asientoDAO.findDisponibles(vuelo);
         calcularPrecio(asientos);
         return asientos;
     }

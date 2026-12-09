@@ -29,6 +29,6 @@ public class ReservaEntity {
     @Enumerated(EnumType.STRING)
     @Column(name = "estado")
     private EstadoReserva estado;
-    @OneToMany(mappedBy = "reserva")
+    @OneToMany(mappedBy = "reserva", cascade = CascadeType.ALL)
     private List<PasajeroEntity> pasajeros = new ArrayList<>();
 }

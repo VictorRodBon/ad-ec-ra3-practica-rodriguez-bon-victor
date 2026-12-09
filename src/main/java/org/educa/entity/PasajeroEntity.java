@@ -36,6 +36,6 @@ public class PasajeroEntity {
     private String telefono;
     @Column(name = "fec_nac")
     private LocalDate fecNac;
-    @OneToMany(mappedBy = "pasajero")
+    @OneToMany(mappedBy = "pasajero", cascade = CascadeType.ALL)
     private List<BilleteEntity> billetes = new ArrayList<>();
 }
