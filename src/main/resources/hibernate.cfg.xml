@@ -5,7 +5,8 @@
 <hibernate-configuration>
     <session-factory>
         <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
-        <property name="hibernate.connection.url">jdbc:postgresql://localhost:15432/postgres?stringtype=unspecified</property>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:15432/postgres?stringtype=unspecified
+        </property>
         <property name="hibernate.connection.username">postgres</property>
         <property name="hibernate.connection.password">2DAMAD</property>
         <property name="hibernate.default_schema">gestion_vuelos</property>

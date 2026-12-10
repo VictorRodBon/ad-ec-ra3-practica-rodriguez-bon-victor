@@ -14,10 +14,22 @@ import java.util.List;
 public class VueloService {
     private final VueloDAO vueloDAO = new VueloDAOImpl();
 
+    /**
+     * Método para encontrar {@link VueloEntity} que tienen como origen un {@link AeropuertoEntity} pasado por parámetro
+     *
+     * @param origen {@link AeropuertoEntity} del que se quieren obtener los {@link VueloEntity} con origen en él
+     * @return Lista de {@link VueloEntity}
+     */
     public List<VueloEntity> findByOrigen(AeropuertoEntity origen) {
         return vueloDAO.findByOrigen(origen);
     }
 
+    /**
+     * Método para calcular el precio base de un {@link VueloEntity}
+     *
+     * @param vuelo {@link VueloEntity} del que se quiere calcular el precio base.
+     * @return {@link BigDecimal} con el precio del billete redondeado a centésimas por encima
+     */
     public BigDecimal getPrecioBase(VueloEntity vuelo) {
         if (vuelo == null || vuelo.getFecSalida() == null || vuelo.getFecLlegada() == null) {
             return BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);

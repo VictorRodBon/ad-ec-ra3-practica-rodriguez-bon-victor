@@ -13,6 +13,12 @@ import java.time.Period;
 public class BilleteService {
     private final VueloService vueloService = new VueloService();
 
+    /**
+     * Método para calcular el precio de un {@link BilleteEntity}. Aplica descuentos basados en edad y en cantidad de reservas del pasajero.
+     *
+     * @param billete     {@link BilleteEntity} del que hay que calcular el precio
+     * @param numReservas cantidad de reservas del pasajero
+     */
     public void calculatePrecio(BilleteEntity billete, int numReservas) {
         BigDecimal precio = vueloService.getPrecioBase(billete.getVuelo());
 
@@ -32,6 +38,12 @@ public class BilleteService {
         billete.setPrecio(precio.setScale(2, RoundingMode.HALF_UP));
     }
 
+    /**
+     * Método para calcular si un {@link PasajeroEntity} es menor de 12 años
+     *
+     * @param billete {@link BilleteEntity} del que se quiere saber si el {@link PasajeroEntity} es menor de 12 años
+     * @return TRUE si es menor, FALSE si no
+     */
     private boolean esMenor12(BilleteEntity billete) {
         PasajeroEntity pasajero = billete.getPasajero();
         VueloEntity vuelo = billete.getVuelo();

@@ -16,6 +16,11 @@ import java.time.LocalDateTime;
 public class ReservaService {
     private final ReservaDAO reservaDAO = new ReservaDAOImpl();
 
+    /**
+     * Método para almacenar una {@link ReservaEntity} en la base de datos
+     *
+     * @param reserva {@link ReservaEntity} a guardar
+     */
     public void save(ReservaEntity reserva) {
         try (Session s = HibernateConfiguration.getSessionFactory().openSession()) {
             Transaction tx = s.beginTransaction();

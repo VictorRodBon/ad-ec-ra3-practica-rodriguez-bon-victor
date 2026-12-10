@@ -11,12 +11,23 @@ import java.util.List;
 public class AsientoService {
     private final AsientoDAO asientoDAO = new AsientoDAOImpl();
 
+    /**
+     * Método para encontrar los {@link AsientoEntity} libres de un {@link VueloEntity}
+     *
+     * @param vuelo {@link VueloEntity} del que se quieren obtener los {@link AsientoEntity} libres
+     * @return lista de {@link AsientoEntity} libres con su suplemento calculado
+     */
     public List<AsientoEntity> findDisponibles(VueloEntity vuelo) {
         List<AsientoEntity> asientos = asientoDAO.findDisponibles(vuelo);
         calcularPrecio(asientos);
         return asientos;
     }
 
+    /**
+     * Método para calcular el precio de una lista de {@link AsientoEntity}
+     *
+     * @param asientos lista de {@link AsientoEntity}
+     */
     private void calcularPrecio(List<AsientoEntity> asientos) {
         if (asientos == null) {
             return;
